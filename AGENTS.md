@@ -79,3 +79,7 @@ A simple USDC Tip Jar app on Arc Testnet. Users connect their wallet and send US
 bun install
 bun run dev
 ```
+
+## End-to-end tests (browser with a throwaway wallet)
+
+Scripts are in `contracts/e2e/` (bounty, escrow, dispute, crowdfund refund, phone). See its README. They use real Arc Testnet transactions and throwaway keys from `wallets.ts` only.

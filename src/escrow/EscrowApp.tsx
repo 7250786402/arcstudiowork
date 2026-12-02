@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
+import { useQueryClient } from '@tanstack/react-query'
 import { useAccount, useReadContract, useReadContracts, useSwitchChain } from 'wagmi'
 import { ConnectKitButton } from 'connectkit'
 import { AlertTriangle, ExternalLink } from 'lucide-react'
@@ -56,13 +57,34 @@ export default function EscrowApp() {
     query: { enabled: idList.length > 0, refetchInterval: 15000 },
   })
 
-  const refresh = useCallback(() => { void refetchIds(); void refetchDeals() }, [refetchIds, refetchDeals])
+  const queryClient = useQueryClient()
+  const refresh = useCallback(() => { void refetchIds(); void refetchDeals(); void queryClient.invalidateQueries({ queryKey: ['readContracts'] }) }, [refetchIds, refetchDeals, queryClient])
   const onCreated = useCallback(() => { refresh(); setTab('deals'); setFilter('active') }, [refresh])
 
   const deals: Deal[] = (results ?? []).flatMap((r) => (r.status === 'success' ? [r.result] : []))
-  const active = deals.filter((d) => isActive(d.status))
+  // A finished deal still counts as active until its payout is withdrawn, because the USDC is still in the contract.
+  const base = { address: ESCROW_ADDRESS, abi: ESCROW_ABI, chainId: CHAIN_ID } as const
+  const released = deals.filter((d) => d.status === STATUS.Released)
+  const refunded = deals.filter((d) => d.status === STATUS.Refunded)
+  const resolvedDeals = deals.filter((d) => d.status === STATUS.Resolved)
+  const sellerOwedQ = useReadContracts({ contracts: released.map((d) => ({ ...base, functionName: 'sellerOwed', args: [d.id] }) as const), query: { enabled: released.length > 0, refetchInterval: 15000 } })
+  const buyerOwedQ = useReadContracts({ contracts: refunded.map((d) => ({ ...base, functionName: 'buyerOwed', args: [d.id] }) as const), query: { enabled: refunded.length > 0, refetchInterval: 15000 } })
+  const claimQ = useReadContracts({
+    contracts: resolvedDeals.flatMap((d) => [{ ...base, functionName: 'claimableOf', args: [d.id, d.buyer] } as const, { ...base, functionName: 'claimableOf', args: [d.id, d.seller] } as const]),
+    query: { enabled: resolvedDeals.length > 0, refetchInterval: 15000 },
+  })
+  const owing = new Set<string>()
+  const positive = (r: { status: string; result?: unknown } | undefined) => !!r && r.status === 'success' && typeof r.result === 'bigint' && r.result > 0n
+  // Deals whose payout figure has not loaded yet stay open, so a card does not flicker into Finished and back.
+  const known = new Set<string>()
+  released.forEach((d, i) => { if (sellerOwedQ.data?.[i]) known.add(d.id.toString()); if (positive(sellerOwedQ.data?.[i])) owing.add(d.id.toString()) })
+  refunded.forEach((d, i) => { if (buyerOwedQ.data?.[i]) known.add(d.id.toString()); if (positive(buyerOwedQ.data?.[i])) owing.add(d.id.toString()) })
+  resolvedDeals.forEach((d, i) => { if (claimQ.data?.[i * 2] && claimQ.data?.[i * 2 + 1]) known.add(d.id.toString()); if (positive(claimQ.data?.[i * 2]) || positive(claimQ.data?.[i * 2 + 1])) owing.add(d.id.toString()) })
+  const awaitingPayoutCheck = (d: Deal) => (d.status === STATUS.Released || d.status === STATUS.Refunded || d.status === STATUS.Resolved) && !known.has(d.id.toString())
+  const isOpen = (d: Deal) => isActive(d.status) || owing.has(d.id.toString()) || awaitingPayoutCheck(d)
+  const active = deals.filter(isOpen)
   const fresh = useFreshKeys(deals.map((d) => d.id.toString()), !idsLoading)
-  const shown = (filter === 'active' ? active : deals.filter((d) => !isActive(d.status))).filter((d) => d.id !== linkedId)
+  const shown = (filter === 'active' ? active : deals.filter((d) => !isOpen(d))).filter((d) => d.id !== linkedId)
   const me = address?.toLowerCase()
   const locked = active.filter((d) => d.buyer.toLowerCase() === me).reduce((s, d) => s + d.amount, 0n)
   const incoming = active.filter((d) => d.seller.toLowerCase() === me).reduce((s, d) => s + d.amount, 0n)

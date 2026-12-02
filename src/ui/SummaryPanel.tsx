@@ -82,7 +82,7 @@ export function SummaryPanel({ eyebrow, amountRaw, formatAmount, caption, visual
             <RefreshCw className="size-4" style={{ color: c.muted }} />
           </button>
         </div>
-        <div className="relative -mt-3 h-44 lg:h-56">{visual({ x, y })}</div>
+        <div className="relative mt-3 h-52 lg:h-56">{visual({ x, y })}</div>
         <div className="flex items-baseline gap-2">
           <span className="truncate text-5xl font-bold tabular-nums" style={{ ...display, backgroundImage: 'linear-gradient(180deg, #ffffff 25%, #a9c3e4 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>
             <CountUp raw={amountRaw} format={formatAmount} />

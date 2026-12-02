@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { useAccount, useSwitchChain, useWaitForTransactionReceipt, useWriteContract } from 'wagmi'
 import { buildTxExplorerUrl } from '@/onchain-facts'
@@ -11,6 +12,7 @@ const REVERTED = 'The transaction was reverted onchain, so nothing changed. Refr
 
 /** One transaction at a time: switch chain if needed, sign, then wait for the real receipt and report it. */
 export function useTxFlow(onConfirmed?: () => void, options?: { celebrate?: boolean }) {
+  const queryClient = useQueryClient()
   const celebrateOn = options?.celebrate !== false
   const { chainId } = useAccount()
   const { switchChainAsync } = useSwitchChain()
@@ -37,11 +39,14 @@ export function useTxFlow(onConfirmed?: () => void, options?: { celebrate?: bool
       })
       if (celebrateOn) celebrate()
       onConfirmed?.()
+      // Refresh every read (balances, lists, charts). The explorer can lag a few seconds, so ask again shortly after.
+      void queryClient.invalidateQueries()
+      window.setTimeout(() => { void queryClient.invalidateQueries() }, 6000)
     } else if (reverted) {
       doneFor.current = hash
       toast.error(REVERTED, { id: hash })
     }
-  }, [confirmed, reverted, hash, onConfirmed, celebrateOn])
+  }, [confirmed, reverted, hash, onConfirmed, celebrateOn, queryClient])
 
   const run = useCallback(
     async (send: (write: WriteAsync) => Promise<`0x${string}`>) => {

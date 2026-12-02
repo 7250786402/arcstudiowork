@@ -86,7 +86,7 @@ export function BountyPoolVisual({ ids, tilt }: { ids: readonly bigint[]; tilt: 
   const empty = shown.length === 0
   return (
     <div className="relative h-full w-full">
-    <div aria-hidden className="relative flex h-full w-full items-end justify-center pb-6" style={{ perspective: 900 }}>
+    <div aria-hidden className={`relative flex h-full w-full items-end justify-center ${empty ? 'pb-11' : 'pb-6'}`} style={{ perspective: 900 }}>
       <div className="absolute inset-x-8 bottom-4 top-6 rounded-full" style={{ background: `radial-gradient(circle, rgba(172,198,233,${0.12 + shown.length * 0.025}) 0%, transparent 68%)`, filter: 'blur(18px)' }} />
       <motion.div className="relative" style={{ width: DISC, height: DISC, transformStyle: 'preserve-3d', rotateX, rotateY }}>
         <div style={{ position: 'absolute', inset: -14, borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,0,0,0.55), transparent 68%)', transform: 'translateZ(-14px)', filter: 'blur(6px)' }} />
@@ -104,7 +104,7 @@ export function BountyPoolVisual({ ids, tilt }: { ids: readonly bigint[]; tilt: 
       </motion.div>
     </div>
     {empty && (
-      <p className="pointer-events-none absolute inset-x-0 top-1 text-center text-xs text-pretty" style={{ color: c.muted }}>
+      <p className="pointer-events-none absolute inset-x-0 bottom-0 text-center text-xs text-pretty" style={{ color: c.muted }}>
         No open bounties yet. The first one starts the stack.
       </p>
     )}

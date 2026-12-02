@@ -65,7 +65,7 @@ export default function App() {
                 <nav className="flex flex-1 gap-1 rounded-2xl p-1 lg:max-w-md lg:flex-none" style={glass.card} aria-label="Apps">
                   {APPS.map((a) => (
                     <button key={a.id} onClick={() => pick(a.id)} aria-current={app === a.id}
-                      className="relative min-h-11 flex-1 rounded-xl px-2 text-sm font-semibold transition-colors lg:px-5"
+                      className="relative min-h-11 flex-1 whitespace-nowrap rounded-xl px-2 text-sm font-semibold transition-colors lg:px-5"
                       style={{ color: app === a.id ? c.onAccent : c.muted }}>
                       {app === a.id && (
                         <motion.span layoutId="app-pill" className="absolute inset-0 rounded-xl"
