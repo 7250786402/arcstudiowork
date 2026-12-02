@@ -12,6 +12,8 @@ The site holds three apps, with a switch at the top:
 - **Escrow:** a buyer locks USDC for a deal, the seller accepts the terms, and the money is released only when both sides are satisfied. If they disagree or go quiet, an arbiter or an agreed auto-release time settles it, so funds never stay stuck. Open it directly with `?app=escrow`.
 - **Crowdfund:** start a campaign with a USDC goal and a deadline. Backers pledge USDC. If the goal is reached, the money goes to the campaign wallet; if not, every backer can take their USDC back. Open it directly with `?app=crowdfund`.
 
+Each app has a **History** tab: a plain-language record of everything that has happened on the contract, newest first, with a link to every transaction. The Bounty Board history also includes the earlier version of its contract.
+
 ## What you can do
 
 - Create a deal: choose the seller, amount, terms and delivery deadline, then lock USDC.

@@ -12,6 +12,7 @@ import { AppShell } from '@/ui/AppShell'
 import { Button } from '@/ui/Button'
 import { SummaryPanel } from '@/ui/SummaryPanel'
 import { Tabs } from '@/ui/Tabs'
+import { EscrowHistory } from '@/history/Histories'
 import { VaultVisual } from '@/ui/VaultVisual'
 import { DealList } from './DealList'
 import type { Filter } from './DealList'
@@ -26,7 +27,7 @@ import { TabPanel } from '@/ui/TabPanel'
 import { PendingCards } from '@/ui/PendingCards'
 import { useFreshKeys } from '@/ui/useFreshKeys'
 
-type Tab = 'deals' | 'new'
+type Tab = 'deals' | 'new' | 'history'
 
 const isActive = (s: number) => s <= STATUS.Delivered || s === STATUS.Disputed
 
@@ -130,9 +131,10 @@ export default function EscrowApp() {
         )}
 
         <Guide />
-        <Tabs group="escrow-tabs" value={tab} onChange={setTab} tabs={[{ id: 'deals', label: 'My deals' }, { id: 'new', label: 'New deal' }]} />
+        <Tabs group="escrow-tabs" value={tab} onChange={setTab} tabs={[{ id: 'deals', label: 'My deals' }, { id: 'new', label: 'New deal' }, { id: 'history', label: 'History' }]} />
         <PendingCards app="escrow" />
 
+        {tab === 'history' && <TabPanel><EscrowHistory /></TabPanel>}
         {tab === 'new' && <TabPanel><NewDealForm onCreated={onCreated} /></TabPanel>}
         {tab === 'deals' && (
           <TabPanel>

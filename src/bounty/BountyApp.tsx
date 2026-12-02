@@ -15,6 +15,7 @@ import { Reveal } from '@/ui/Reveal'
 import { Skeleton } from '@/ui/Skeleton'
 import { SummaryPanel } from '@/ui/SummaryPanel'
 import { Tabs } from '@/ui/Tabs'
+import { BountyHistory } from '@/history/Histories'
 import { BountyCard } from './BountyCard'
 import { PostBountyForm } from './PostBountyForm'
 import { useNow } from './useNow'
@@ -26,7 +27,7 @@ import { TabPanel } from '@/ui/TabPanel'
 import { PendingCards } from '@/ui/PendingCards'
 import { useFreshKeys } from '@/ui/useFreshKeys'
 
-type Tab = 'browse' | 'post' | 'mine'
+type Tab = 'browse' | 'post' | 'mine' | 'history'
 
 const chip = (on: boolean) => (on ? { background: c.accent, color: c.onAccent } : { color: c.muted, ...glass.inner })
 
@@ -120,10 +121,11 @@ export default function BountyApp() {
         </div>
       )}
 
-      <Tabs group="bounty-tabs" value={tab} onChange={setTab} tabs={[{ id: 'browse', label: 'Browse' }, { id: 'post', label: 'Post' }, { id: 'mine', label: 'My bounties', badge: needsReview }]} />
+      <Tabs group="bounty-tabs" value={tab} onChange={setTab} tabs={[{ id: 'browse', label: 'Browse' }, { id: 'post', label: 'Post' }, { id: 'history', label: 'History' }, { id: 'mine', label: 'My bounties', badge: needsReview }]} />
 
       <PendingCards app="bounty" />
 
+      {tab === 'history' && <TabPanel><BountyHistory /></TabPanel>}
       {tab === 'post' && <TabPanel><PostBountyForm onCreated={onPosted} /></TabPanel>}
 
       {tab === 'browse' && (

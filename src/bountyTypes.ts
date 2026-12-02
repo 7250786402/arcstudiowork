@@ -71,3 +71,6 @@ export function parseErr(e: unknown): string {
 
 /** Mirrors the contract's public REVIEW_GRACE: after the deadline the creator has this long to pick a winner when work was submitted. */
 export const REVIEW_GRACE_SECONDS = 7n * 86400n
+
+/** The earlier Bounty Board contract. It is read-only history now; new bounties go to CONTRACT_ADDRESS. */
+export const LEGACY_BOUNTY_ADDRESS = '0x8de137da25631defc4c990b46042daa8ba859fa3' as const

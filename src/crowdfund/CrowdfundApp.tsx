@@ -14,6 +14,7 @@ import { Reveal } from '@/ui/Reveal'
 import { Skeleton } from '@/ui/Skeleton'
 import { SummaryPanel } from '@/ui/SummaryPanel'
 import { Tabs } from '@/ui/Tabs'
+import { CrowdfundHistory } from '@/history/Histories'
 import { CampaignCard } from './CampaignCard'
 import { StartCampaignForm } from './StartCampaignForm'
 import { CROWDFUND_ADDRESS, STATUS } from './crowdfundTypes'
@@ -26,7 +27,7 @@ import { TabPanel } from '@/ui/TabPanel'
 import { PendingCards } from '@/ui/PendingCards'
 import { useFreshKeys } from '@/ui/useFreshKeys'
 
-type Tab = 'discover' | 'start' | 'mine'
+type Tab = 'discover' | 'start' | 'mine' | 'history'
 
 const chip = (on: boolean) => (on ? { background: c.accent, color: c.onAccent } : { color: c.muted, ...glass.inner })
 
@@ -126,10 +127,11 @@ export default function CrowdfundApp() {
           </div>
         )}
 
-        <Tabs group="crowdfund-tabs" value={tab} onChange={setTab} tabs={[{ id: 'discover', label: 'Discover' }, { id: 'start', label: 'Start' }, { id: 'mine', label: 'Mine', badge: needsAction }]} />
+        <Tabs group="crowdfund-tabs" value={tab} onChange={setTab} tabs={[{ id: 'discover', label: 'Discover' }, { id: 'start', label: 'Start' }, { id: 'history', label: 'History' }, { id: 'mine', label: 'Mine', badge: needsAction }]} />
 
         <PendingCards app="crowdfund" />
 
+        {tab === 'history' && <TabPanel><CrowdfundHistory /></TabPanel>}
         {tab === 'start' && <TabPanel><StartCampaignForm onCreated={onCreated} /></TabPanel>}
 
         {tab === 'discover' && (
