@@ -22,10 +22,10 @@ function AppFallback() {
 
 type AppId = 'bounty' | 'escrow' | 'crowdfund'
 
-const APPS: { id: AppId; label: string }[] = [
+const APPS: { id: AppId; label: string; beta?: boolean }[] = [
   { id: 'bounty', label: 'Bounty Board' },
-  { id: 'escrow', label: 'Escrow' },
-  { id: 'crowdfund', label: 'Crowdfund' },
+  { id: 'escrow', label: 'Escrow', beta: true },
+  { id: 'crowdfund', label: 'Crowdfund', beta: true },
 ]
 
 function initialApp(): AppId {
@@ -72,7 +72,7 @@ export default function App() {
                           style={{ background: `linear-gradient(180deg, #cfe0f5 0%, ${c.accent} 100%)`, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.6), 0 8px 20px -8px rgba(172,198,233,0.55)' }}
                           transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
                       )}
-                      <span className="relative z-10">{a.label}</span>
+                      <span className="relative z-10">{a.label}{a.beta ? <span className="ml-1.5 rounded px-1 py-0.5 align-middle text-[9px] font-bold uppercase tracking-wide" style={{ background: 'rgba(255,255,255,0.14)', color: 'inherit' }}>Beta</span> : null}</span>
                     </button>
                   ))}
                 </nav>

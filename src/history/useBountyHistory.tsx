@@ -10,10 +10,11 @@ function build(events: readonly ChainEvent[] | undefined, version?: string): His
   if (!events) return []
   const titles = new Map<string, string>()
   for (const e of events) if (e.eventName === 'BountyCreated') titles.set(idKey(e.args.id), typeof e.args.title === 'string' ? e.args.title : '')
+  const isTest = (e: ChainEvent) => (titles.get(idKey(e.args.id ?? e.args.bountyId)) ?? '').startsWith('E2E ')
   const t = (id: unknown) => quote(titles.get(idKey(id)) ?? `bounty #${idKey(id)}`)
   const out: HistoryItem[] = []
   for (const e of events) {
-    const base = { key: `${version ?? 'now'}-${e.transactionHash}-${e.logIndex}`, ts: e.timestamp, block: e.blockNumber, logIndex: e.logIndex, hash: e.transactionHash, version, wallets: walletsOf(e) }
+    const base = { key: `${version ?? 'now'}-${e.transactionHash}-${e.logIndex}`, ts: e.timestamp, block: e.blockNumber, logIndex: e.logIndex, hash: e.transactionHash, version: isTest(e) ? 'Automated test' : version, wallets: walletsOf(e) }
     const a = e.args
     switch (e.eventName) {
       case 'BountyCreated': out.push({ ...base, kind: 'live', text: <>{who(a.creator)} posted a bounty {t(a.id)} and locked a {money(a.reward)} reward.</> }); break
