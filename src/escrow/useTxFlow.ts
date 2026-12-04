@@ -1,10 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useQueryClient } from '@tanstack/react-query'
-import { toast } from 'sonner'
 import { useAccount, useSwitchChain, useWaitForTransactionReceipt, useWriteContract } from 'wagmi'
-import { buildTxExplorerUrl } from '@/onchain-facts'
 import { CHAIN_ID, parseErr } from '@/escrowTypes'
-import { celebrate } from '@/lib/celebrate'
+import { trackTx } from '@/lib/txTracker'
 
 type WriteAsync = ReturnType<typeof useWriteContract>['writeContractAsync']
 
@@ -12,7 +9,6 @@ const REVERTED = 'The transaction was reverted onchain, so nothing changed. Refr
 
 /** One transaction at a time: switch chain if needed, sign, then wait for the real receipt and report it. */
 export function useTxFlow(onConfirmed?: () => void, options?: { celebrate?: boolean }) {
-  const queryClient = useQueryClient()
   const celebrateOn = options?.celebrate !== false
   const { chainId } = useAccount()
   const { switchChainAsync } = useSwitchChain()
@@ -20,45 +16,27 @@ export function useTxFlow(onConfirmed?: () => void, options?: { celebrate?: bool
   const [hash, setHash] = useState<`0x${string}` | undefined>()
   const [error, setError] = useState('')
   const { data: receipt, isLoading: confirming, isSuccess } = useWaitForTransactionReceipt({ hash })
-  const doneFor = useRef<string | undefined>(undefined)
 
   const confirmed = isSuccess && receipt?.status === 'success'
   const reverted = isSuccess && receipt?.status === 'reverted'
 
-  useEffect(() => {
-    if (hash) toast.loading('Transaction sent. Waiting for confirmation.', { id: hash })
-  }, [hash])
-
-  useEffect(() => {
-    if (!hash || doneFor.current === hash) return
-    if (confirmed) {
-      doneFor.current = hash
-      toast.success('Confirmed on Arc Testnet', {
-        id: hash,
-        action: { label: 'View', onClick: () => window.open(buildTxExplorerUrl(CHAIN_ID, hash), '_blank', 'noopener,noreferrer') },
-      })
-      if (celebrateOn) celebrate()
-      onConfirmed?.()
-      // Refresh every read (balances, lists, charts). The explorer can lag a few seconds, so ask again shortly after.
-      void queryClient.invalidateQueries()
-      window.setTimeout(() => { void queryClient.invalidateQueries() }, 6000)
-    } else if (reverted) {
-      doneFor.current = hash
-      toast.error(REVERTED, { id: hash })
-    }
-  }, [confirmed, reverted, hash, onConfirmed, celebrateOn, queryClient])
+  const onConfirmedRef = useRef(onConfirmed)
+  useEffect(() => { onConfirmedRef.current = onConfirmed }, [onConfirmed])
 
   const run = useCallback(
     async (send: (write: WriteAsync) => Promise<`0x${string}`>) => {
       setError('')
       try {
         if (chainId !== CHAIN_ID) await switchChainAsync({ chainId: CHAIN_ID })
-        setHash(await send(writeContractAsync))
+        const sent = await send(writeContractAsync)
+        setHash(sent)
+        // Confirmation toast, tick, refresh and onConfirmed are handled globally so they still happen if this card goes away.
+        trackTx({ hash: sent, celebrate: celebrateOn, onConfirmed: () => onConfirmedRef.current?.() })
       } catch (e) {
         setError(parseErr(e))
       }
     },
-    [chainId, switchChainAsync, writeContractAsync],
+    [chainId, switchChainAsync, writeContractAsync, celebrateOn],
   )
 
   return {

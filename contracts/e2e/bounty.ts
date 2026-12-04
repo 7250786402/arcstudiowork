@@ -63,7 +63,12 @@ try {
   check(done.claimer.toLowerCase() === W.B.address.toLowerCase(), 'B recorded as winner')
   const balB1 = await usdcOf(W.B.address)
   check(balB1 - balB0 === 1000000n, 'B received exactly 1.00 USDC', `${fmt(balB0)} -> ${fmt(balB1)}`)
+  // The card leaves the "Open only" list as soon as it is awarded. The confirmation must still arrive and no loading toast may stay stuck.
+  const sawConfirmed = await until(async () => /Confirmed on Arc Testnet/.test(await A.page.evaluate(() => document.body.innerText)), 'confirmation toast', 20000).then(() => true).catch(() => false)
+  check(sawConfirmed, 'confirmation toast appears even after the card leaves the list')
   await A.page.waitForTimeout(3500); await shot(A, 'bounty-7-awarded')
+  const stuck = await A.page.evaluate(() => /Waiting for confirmation/.test(document.body.innerText))
+  check(!stuck, 'no "Waiting for confirmation" toast is left stuck')
   await A.page.getByRole('button', { name: 'Open only' }).click(); await A.page.waitForTimeout(1200)
   const txt = await A.page.evaluate(() => document.body.innerText)
   check(/Awarded/.test(txt), 'card shows Awarded (with Open only turned off)')

@@ -5,6 +5,7 @@ import { Backdrop } from './ui/Backdrop'
 import { Skeleton } from './ui/Skeleton'
 import { WalletChip } from './ui/WalletChip'
 import { SuccessLayer } from './ui/SuccessLayer'
+import { TxWatcher } from './ui/TxWatcher'
 
 const BountyApp = lazy(() => import('./bounty/BountyApp'))
 const EscrowApp = lazy(() => import('./escrow/EscrowApp'))
@@ -57,6 +58,7 @@ export default function App() {
       <div className="relative min-h-dvh">
         <Backdrop />
         <SuccessLayer />
+        <TxWatcher />
         <div className="relative z-10">
           <div className="sticky top-0 z-30 px-4 pt-3">
             <div className="mx-auto flex max-w-md items-center gap-3 lg:max-w-6xl lg:px-4">

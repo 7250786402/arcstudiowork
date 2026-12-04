@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bounty Board on Arc Testnet</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b1627;color:#f4f7fb;font-family:'DM Sans',system-ui,sans-serif;overflow:hidden}
+body{background:radial-gradient(900px 500px at 15% 0%,rgba(94,150,230,.28),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(126,241,179,.10),transparent 60%),#0b1627}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:6vh 8vw}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(40px,7vw,92px);line-height:1.02}h2{font-size:clamp(30px,4.6vw,60px);line-height:1.08;margin-bottom:3vh}
+p,li{font-size:clamp(18px,2.4vw,30px);line-height:1.4;color:#b4c2d4}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:2vh}
+li{padding:1.6vh 2vw;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10)}
+li b{color:#f4f7fb}
+.pill{display:inline-block;padding:.5vh 1.2vw;border-radius:999px;background:rgba(172,198,233,.16);color:#acc6e9;font-size:clamp(14px,1.6vw,20px);font-weight:700;margin-bottom:2.5vh;width:fit-content}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}.steps li{text-align:center}.steps b{display:block;font-family:'Space Grotesk';font-size:clamp(26px,3.4vw,46px);color:#acc6e9;margin-bottom:1vh}
+.big{font-family:'Space Grotesk';font-size:clamp(60px,12vw,170px);font-weight:700;color:#acc6e9;line-height:1}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}.nums div{padding:2.5vh 1.5vw;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);text-align:center}
+.nums span{display:block;font-family:'Space Grotesk';font-size:clamp(40px,6vw,84px);font-weight:700;color:#acc6e9}.nums small{font-size:clamp(14px,1.8vw,24px);color:#b4c2d4}
+.foot{position:fixed;left:0;right:0;bottom:2.5vh;display:flex;justify-content:center;gap:10px;font-size:14px;color:#8a9bb0}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2)}.dot.on{background:#acc6e9}
+.hint{position:fixed;right:2vw;bottom:2.5vh;font-size:13px;color:#8a9bb0}
+a{color:#acc6e9}
+</style></head><body>
+<section class="slide on"><span class="pill">Arc Testnet</span><h1>Bounty Board</h1><p style="margin-top:3vh;max-width:22em">Kaam ka inaam USDC mein, contract ke saath. Paisa pehle se lock, jo achha kaam kare use milta hai.</p><p style="margin-top:4vh;font-size:clamp(16px,2vw,26px)">[Aapka naam] &nbsp;|&nbsp; Arc Studio se banaya &nbsp;|&nbsp; Testnet, asli paisa nahi</p></section>
+<section class="slide"><span class="pill">Problem</span><h2>Kaam ke baad paisa: bharosa ki dikkat</h2><ul><li><b>Kaam karne wala</b> darta hai: kaam kar diya, paisa milega ya nahi?</li><li><b>Paisa dene wala</b> darta hai: paisa de diya, kaam aayega ya nahi?</li><li>Beech mein koi chahiye jo dono ka bharosa rakhe.</li></ul></section>
+<section class="slide"><span class="pill">Hal</span><h2>Paisa pehle contract mein lock</h2><ul class="steps"><li><b>1. Post</b>Task, USDC inaam aur deadline likho. Inaam lock ho jaata hai.</li><li><b>2. Submit</b>Log apna kaam bhejte hain.</li><li><b>3. Winner</b>Banane wala ek winner chunta hai. Contract use seedha paisa deta hai.</li></ul></section>
+<section class="slide" style="align-items:center;text-align:center"><span class="pill">Live</span><div class="big">Demo</div><p style="margin-top:3vh">Poster ki bounty banana, kaam submit hona, winner chunna, aur History.</p></section>
+<section class="slide"><span class="pill">Surakshit kaise</span><h2>4 niyam jo paisa phansne se bachate hain</h2><ul><li><b>Deadline zaroori</b> (max 365 din). Uske baad banane wala apna paisa wapas le sakta hai.</li><li><b>Banane wala apni bounty par kaam submit nahi kar sakta.</b></li><li><b>Payment fail ho to kuch nahi badalta.</b> Banane wala doosra winner chun sakta hai.</li><li><b>7 din ka review</b> deadline ke baad, agar kaam submit hua ho.</li></ul></section>
+<section class="slide"><span class="pill">Jaanch</span><h2>Kitna jaancha gaya</h2><div class="nums"><div><span>177</span><small>unit tests</small></div><div><span>30</span><small>asli chain par jaanch</small></div><div><span>10</span><small>browser mein poori screen ki jaanch</small></div></div><p style="margin-top:4vh">Contract explorer par verified hai. <b style="color:#f4f7fb">Third-party audit nahi hua</b>, isliye sirf testnet ke liye. Browser test mein nakli wallet use hua.</p></section>
+<section class="slide"><span class="pill">Seekha</span><h2>Browser testing ne 3 bug pakde</h2><ul><li>Release ke baad deal list se <b>gayab</b> ho jaati thi, jabki paisa abhi nikalna baaki tha.</li><li>Release ke turant baad card ek pal ke liye <b>ud kar wapas</b> aata tha.</li><li>Transaction ke baad chart aur timeline <b>purane numbers</b> dikhate the.</li></ul></section>
+<section class="slide"><span class="pill">Aage</span><h2>Ek sawal, aur dhanyavaad</h2><ul><li>Escrow aur Crowdfund isi engine par hain, par unki screens abhi <b>development mein (Beta)</b> hain.</li><li><b>Sawal:</b> Arc par purane events padhne ka recommended tareeka kya hai? Public RPC 10,000 blocks ka range mana kar deta hai.</li><li>App: <a href="https://arcstudiowork.vercel.app">arcstudiowork.vercel.app</a> &nbsp; Code: <a href="https://github.com/7250786402/arcstudiowork">github.com/7250786402/arcstudiowork</a></li></ul></section>
+<div class="foot" id="dots"></div><div class="hint">Arrow keys ya click | F = fullscreen</div>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;const d=document.getElementById('dots');
+s.forEach(()=>{const e=document.createElement('span');e.className='dot';d.appendChild(e)});
+const go=n=>{i=Math.max(0,Math.min(s.length-1,n));s.forEach((x,k)=>x.classList.toggle('on',k===i));[...d.children].forEach((x,k)=>x.classList.toggle('on',k===i));location.hash=i+1};
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key))go(i+1);if(['ArrowLeft','PageUp','Backspace'].includes(e.key))go(i-1);if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen?.()});
+document.addEventListener('click',e=>{if(e.target.closest('a'))return;go(e.clientX>innerWidth/2?i+1:i-1)});
+go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+</script></body></html>
