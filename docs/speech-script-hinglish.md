@@ -155,7 +155,7 @@ Ab ek zaroori baat saaf bata dun. Ye abhi sirf testnet par hai. Isko kisi bahari
 
 Mera Arc team se ek sawal hai.
 
-Public RPC 10,000 blocks ka range mana kar deta hai. To purani history padhne ka sahi tareeka kya hai? Koi provider, ya explorer ki API?
+Arc ke docs ke mutabiq events sirf 9,999 blocks ke tukdon mein padh sakte hain, jo lagbhag 85 minute ki history hai. Isliye maine apna History tab explorer ki API se banaya. Kya explorer API par production mein bharosa kar sakte hain, ya koi official indexer ya recommended provider hai?
 
 Aage ke liye, do aur apps Beta mein hain: Escrow aur Crowdfund. Wo isi tarah ke hain, bas unme arbiter aur refund jaise features hain. Mujhe aap sabka feedback chahiye.
 

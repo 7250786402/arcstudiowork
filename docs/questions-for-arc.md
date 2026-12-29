@@ -1,5 +1,8 @@
 # Arc team se poochne ke sawal (sab asli, aapke project se nikle)
 
+> **Update (docs padhne ke baad):** Arc ke official docs mein mere pehle ke do sawalon ke jawab pehle se hain. (1) `eth_getLogs` ki limit 10,000 blocks hai aur tareeka 9,999 ke tukdon mein padhna hai (https://docs.arc.io/arc/references/rpc-endpoints.md). (2) Arc par finality 1 second se kam mein deterministic hai, to ek receipt kaafi hai (https://docs.arc.io/arc/concepts/deterministic-finality.md). Isliye in dono ko Arc team se mat poochho. Sawal 1 ab sirf explorer API ke bharose ke baare mein hai. Reputation ke liye Arc par ERC-8004 ke registries bhi hain (https://docs.arc.io/arc/references/contract-addresses.md), to sawal 4 aise poochho: "ERC-8004 ke registries insaani contributors ke liye bhi hain, ya sirf AI agents ke liye?" Poori research `docs/crowdfund-research.md` mein hai.
+
+
 Har sawal ke saath likha hai: aapke saath asli mein kya hua, kya aapne try kiya, aur kya poochna hai. Isse sawal "fake" nahi lagta, kyunki aap ek sachi dikkat ke saath aa rahe ho.
 
 Kaise poochna hai (3 vaakya): 1) "Mere saath ye hua." 2) "Maine ye try kiya." 3) "To sahi tareeka kya hai?"
@@ -11,8 +14,8 @@ Ek baar mein sirf 1 ya 2 sawal poochho.
 
 **Asli mein kya hua:** public RPC se purane events padhne gaya to 10,000 blocks ka range mana kar diya, 5,000 chala (maine 11 November ko naapa). Isliye maine explorer ki API se events padhna shuru kiya.
 **Maine kya try kiya:** chhote ranges, aur phir explorer API (`/api/v2/addresses/<address>/logs`), jisme range ki limit nahi mili aur CORS khula hai.
-**Sawal (English, bolne ke liye):** "The public RPC rejected an eth_getLogs range of 10,000 blocks. I switched to the explorer API. Is that the recommended way to read old events on Arc, and is it stable enough to build on, or should I use a provider?"
-**Hinglish:** "Purane events padhne ke liye public RPC 10,000 blocks mana karta hai. Maine explorer API use ki. Kya ye sahi tareeka hai aur kya uspar bharosa kar sakte hain, ya koi provider lena chahiye?"
+**Sawal (English, bolne ke liye):** "Per the Arc docs, eth_getLogs is limited to 9,999 blocks per call, which is about 85 minutes of history. I built my History tab on the explorer API instead. Is the explorer API something I can rely on in production, or is there an official indexer or a recommended provider?"
+**Hinglish:** "Docs ke mutabiq events 9,999 blocks ke tukdon mein padh sakte hain (lagbhag 85 minute). Maine History explorer API se banayi. Kya uspar production mein bharosa kar sakte hain, ya koi official indexer ya recommended provider hai?"
 
 ## 2. Kya ek transaction ka receipt hi "final" maanein
 

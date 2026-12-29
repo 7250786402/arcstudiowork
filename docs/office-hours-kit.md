@@ -25,7 +25,7 @@ Focus: the **Bounty Board**. Escrow and Crowdfund are "in development" (Beta tag
 
 ## 4. Questions worth asking (pick one or two)
 
-1. **Event history.** The public RPC rejected an eth_getLogs range of 10,000 blocks (5,000 worked when I measured it). What is the recommended way to read old events on Arc: a provider, small ranges, or the explorer API? Is the explorer API stable enough to build on?
+1. **Event history.** Per the Arc docs, eth_getLogs is limited to 9,999 blocks per call (about 85 minutes of history), so I built my History tab on the explorer API. Is the explorer API something I can rely on in production, or is there an official indexer or recommended provider?
 2. **Funding from another chain.** Can a CCTP transfer into Arc call my contract directly, so someone can post a bounty from another chain in one step?
 3. **Reputation.** My contributor reputation can be inflated with extra wallets, so I show it as informational only. Is there a recommended identity or reputation building block on Arc?
 4. **Feedback for Arc Studio.** Running a real browser in the agent's sandbox needed manual work (no system fonts, a missing library). A ready browser and wallet mock for tests would help non-developers test their apps.

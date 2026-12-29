@@ -66,7 +66,7 @@ export async function connect(w) {
 
 export async function launch() {
   const { chromium } = await import(process.env.PLAYWRIGHT_CORE ?? 'playwright-core')
-  return chromium.launch({ headless: true })
+  return chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || undefined })
 }
 
 export const NET = process.env.SITE ?? 'https://arcstudiowork.vercel.app/'

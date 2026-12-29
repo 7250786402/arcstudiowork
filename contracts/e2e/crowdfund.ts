@@ -6,7 +6,9 @@ const read = (fn, args = []) => pub.readContract({ address: CROWD, abi: CROWDFUN
 const TITLE = 'E2E campaign ' + Date.now().toString().slice(-5)
 const b = await launch(); const A = await newWallet(b, 'A'), B = await newWallet(b, 'B')
 const btn = (w, name) => w.page.getByRole('button', typeof name === 'string' ? { name, exact: true } : { name })
-const open = async (w, tab) => { await w.page.goto(NET + '?app=crowdfund', { waitUntil: 'networkidle' }); await w.page.waitForTimeout(2500); if (tab) { await btn(w, new RegExp('^' + tab)).first().click(); await w.page.waitForTimeout(1500) } await w.page.getByText(TITLE).first().click().catch(() => {}); await w.page.waitForTimeout(1000) }
+// Test campaigns are hidden by default, so tick the box that includes them (it is shown under "All" and "My activity" lists).
+const showTests = async (w) => { const all = btn(w, 'All'); if (await all.count()) { await all.first().click(); await w.page.waitForTimeout(500) } const box = w.page.getByLabel(/automated test runs/); if (await box.count()) await box.first().check() }
+const open = async (w, tab) => { await w.page.goto(NET + '?app=crowdfund', { waitUntil: 'networkidle' }); await w.page.waitForTimeout(2500); if (tab) { await btn(w, new RegExp('^' + tab)).first().click(); await w.page.waitForTimeout(1500) } else await showTests(w); await w.page.getByText(TITLE).first().click().catch(() => {}); await w.page.waitForTimeout(1000) }
 try {
   log('A: start a campaign (goal 5 USDC, 1 hour)')
   const n = await read('campaignCount')
@@ -23,6 +25,7 @@ try {
 
   log('B: pledge 2 USDC')
   await B.page.goto(NET + '?app=crowdfund', { waitUntil: 'networkidle' }); await B.page.waitForTimeout(2500)
+  await showTests(B)
   await B.page.getByText(TITLE).first().click(); await B.page.waitForTimeout(1000)
   await B.page.getByLabel('Pledge amount in USDC').fill('2'); await B.page.waitForTimeout(500)
   const first = await btn(B, /Step [12] of 2|^Pledge/i).first().innerText()
@@ -38,9 +41,9 @@ try {
   await until(async () => (await read('statusOf', [n])) === 4, 'cancelled on chain')
   check(true, 'A cancelled the campaign')
 
-  log('B: take the pledge back (a cancelled campaign is found under Mine)')
+  log('B: take the pledge back (a cancelled campaign is found under My activity)')
   const b0 = await usdcOf(W.B.address)
-  await open(B, 'Mine')
+  await open(B, 'My activity')
   await btn(B, /^Take back my/i).first().click()
   await until(async () => (await read('pledgeOf', [n, W.B.address])) === 0n, 'refund on chain')
   const b1 = await usdcOf(W.B.address)

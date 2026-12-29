@@ -32,6 +32,7 @@ const APPS: { id: AppId; label: string; beta?: boolean }[] = [
 function initialApp(): AppId {
   const q = new URLSearchParams(window.location.search)
   if (q.get('deal') !== null) return 'escrow'
+  if (q.get('campaign') !== null) return 'crowdfund'
   const a = q.get('app')
   return a === 'escrow' || a === 'crowdfund' ? a : 'bounty'
 }
@@ -51,6 +52,18 @@ export default function App() {
   const pick = (next: AppId) => {
     setApp(next)
     window.history.replaceState(null, '', `/?app=${next}`)
+  }
+
+  if (app === 'crowdfund') {
+    // Crowdfund has its own plain, light page: no backdrop, no app switcher, no celebration overlay.
+    return (
+      <div className="relative min-h-dvh" style={{ background: '#F5F6F7' }}>
+        <TxWatcher />
+        <Suspense fallback={<p className="p-6" style={{ color: '#47525E' }} aria-busy="true">Loading.</p>}>
+          <CrowdfundApp />
+        </Suspense>
+      </div>
+    )
   }
 
   return (

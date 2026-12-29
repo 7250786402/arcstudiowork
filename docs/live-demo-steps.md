@@ -165,7 +165,7 @@ Aap abhi sirf "post se payment tak" dikha rahe ho. Ye sab 10 se 20 second mein j
 2. **History tab (10 second).** Ye naye insaan ke liye samajhne ka sabse achha tareeka hai. Plan mein pehle se hai.
 3. **Chart dobara dikhao (5 second).** Post ke baad chart par line badhi hogi, aur payment ke baad ghati hogi. Bolo: "Ye chart contract ke asli events se bana hai."
 4. **Escrow ya Crowdfund ka ek screenshot (5 second).** Bolo: "Ye aur do apps Beta mein hain, same tareeka." Isse dikhta hai ki aap ek ecosystem bana rahe ho, sirf ek app nahi.
-5. **Ek asli sawal Arc team se (20 second).** Best: "Public RPC 10,000 blocks ka range mana karta hai. Purani history padhne ka sahi tareeka kya hai?"
+5. **Ek asli sawal Arc team se (20 second).** Best: "Docs ke mutabiq events 9,999 blocks ke tukdon mein padhte hain (lagbhag 85 minute). Maine History explorer API se banayi. Kya uspar production mein bharosa kar sakte hain, ya koi official indexer hai?"
 6. **Aakhir mein link slide:** Vercel ka link aur GitHub, taaki log khud try kar sakein.
 
 **Jo mat jodo:** zyada features dikhana, ya Escrow/Crowdfund ko live chalane ki koshish. Time kam hai aur transactions mein 5 se 10 second lagte hain.

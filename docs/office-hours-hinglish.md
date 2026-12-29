@@ -34,7 +34,7 @@ Wallet slow ho to History tab dikhate hue bolte raho. Fail ho jaaye to explorer 
 
 ## 4. Arc ki team se poochne ke sawal (ek ya do chuno)
 
-1. **Purani history kaise padhein.** "Public RPC 10,000 blocks ka range mana kar deta hai, 5,000 chalta hai (maine khud naapa). Arc par purane events padhne ka recommended tareeka kya hai: provider, chhote ranges, ya explorer API? Aur kya explorer API par bharosa kar sakte hain?"
+1. **Purani history kaise padhein.** "Arc ke docs ke mutabiq events sirf 9,999 blocks ke tukdon mein padh sakte hain, jo lagbhag 85 minute ki history hai. Isliye maine apna History tab explorer ki API se banaya. Kya explorer API par production mein bharosa kar sakte hain, ya koi official indexer ya recommended provider hai?"
 2. **Doosri chain se bounty.** "Kya CCTP se aaya USDC seedha mere contract ko call kar sakta hai, taaki koi doosri chain se ek hi step mein bounty post kar sake?"
 3. **Reputation.** "Extra wallets bana ke kisi ki reputation badhayi ja sakti hai, isliye main use sirf jaankari ke liye dikhata hoon. Kya Arc par koi recommended identity ya reputation ka tareeka hai?"
 4. **Arc Studio ke liye feedback.** "Arc Studio ke agent ko asli browser chalane ke liye haath se kaam karna pada, kyunki sandbox mein system fonts aur ek library nahi thi. Agar ready browser aur test ke liye nakli wallet mile, to non-developers apne apps test kar payenge."

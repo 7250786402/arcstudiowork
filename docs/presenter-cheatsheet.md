@@ -29,7 +29,7 @@ Slides mein `[Aapka naam]` ko apne naam se badal do (file ko Notepad mein kholo)
 5. **4 niyam (40 sec):** deadline zaroori, creator apni bounty par submit nahi kar sakta, payment fail ho to kuch nahi badalta, 7 din ka review.
 6. **Jaanch (30 sec):** 177 unit tests, 30 asli chain par, 10 browser mein. **Audit nahi hua.**
 7. **Seekha (30 sec):** browser testing ne 3 bug pakde.
-8. **Sawal (30 sec):** "Public RPC 10,000 blocks ka range mana karta hai. Purane events padhne ka sahi tareeka kya hai?" Phir dhanyavaad aur link.
+8. **Sawal (30 sec):** "Docs ke mutabiq events 9,999 blocks ke tukdon mein padhte hain. Maine History explorer API se banayi. Kya uspar production mein bharosa kar sakte hain, ya koi official indexer hai?" Phir dhanyavaad aur link.
 
 ## Agar kuch fail ho
 

@@ -90,6 +90,8 @@ Ye document sirf **Crowdfund** ke baare mein hai (https://arcstudiowork.vercel.a
 ## Part 3. Do design options
 
 ### Option A (meri salah): "Ek campaign page, dashboard nahi" (halka, saaf, kitab jaisa)
+
+> **Sudhaar (research ke baad):** neeche jo kagaz jaisa rang aur serif font likha hai, wo ab khud ek "naya AI template" ban chuka hai (cream + serif + numbered steps). Rang aur font ke liye `docs/crowdfund-research.md` ka hissa 5.4 dekho (ledger jaisa design, flat ek accent, monospace numbers). Layout aur "campaign pehle" wali baat waisi hi sahi hai.
 **Idea:** aam insaan ko pehle dikhe "ye campaign kya hai, kitna ho chuka, kitna time bacha, mera paisa kab wapas milega". Baaki sab uske neeche.
 
 **Rang (sirf ek accent):**
