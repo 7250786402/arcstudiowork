@@ -64,7 +64,7 @@ export function parseErr(e: unknown): string {
   const low = msg.toLowerCase()
   if (low.includes('user rejected') || low.includes('user denied') || low.includes('denied transaction')) return 'You cancelled this in your wallet. Nothing was sent.'
   if (low.includes('insufficient funds') || low.includes('exceeds balance') || low.includes('transfer amount exceeds')) {
-    return 'Not enough USDC for this amount plus network fees. Get test USDC from the sidebar and try again.'
+    return 'Not enough USDC for this amount plus network fees. Get testnet USDC from the Circle faucet (faucet.circle.com) and try again.'
   }
   const reason = /reverted with the following reason:\s*([^\n]+)/i.exec(msg)?.[1] ?? /reason string '([^']+)'/i.exec(msg)?.[1]
   if (reason) return `The contract said: "${reason.trim()}". Refresh and check the status before trying again.`

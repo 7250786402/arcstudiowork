@@ -11,63 +11,49 @@ Namaste sabko. Mera naam [aapka naam] hai.
 
 Main ek developer nahi hoon. Maine ek chhota sa app banaya hai, Arc Studio ki madad se. Is app ka naam hai Bounty Board.
 
-Ye Arc ke testnet par chalta hai. Testnet matlab practice network, yahan asli paise nahi hote. Aaj main aapko do cheezein bataunga: ye app kya hai, aur kahan kaam aata hai. Phir main isko live chalakar dikhaunga.
+Ye Arc ke testnet par chalta hai. Testnet matlab practice network, yahan asli paise nahi hote. Aaj main aapko do cheezein bataunga: ye app kya hai, aur ye kis kaam ke liye hai. Phir main isko live chalakar dikhaunga.
 
 ---
 
-## 2. Problem (1 minute)
+## 2. Ye kya hai (1 minute 30 second)
 
-Pehle ek chhoti si kahani sochiye.
+Bounty Board ek website hai, jahan koi bhi insaan ek kaam likh sakta hai, aur us kaam ke liye ek inaam rakh sakta hai. Ye inaam USDC mein hota hai.
 
-Maan lijiye aapke college mein fest hone wala hai, aur aapko ek poster banwana hai. Aap ek dost ko ya kisi freelancer ko kehte ho, "bhai poster bana do, main paise dunga".
+Jaise hi kaam likha jaata hai, inaam ki rakam us insaan ke paas nahi rehti. Wo ek contract mein lock ho jaati hai.
 
-Ab yahan ek dikkat hai. Agar aap pehle paise de do, to ho sakta hai kaam na mile. Aur agar wo pehle kaam kar de, to ho sakta hai aap baad mein paise na do.
+Contract ek program hai jo blockchain par chalta hai, aur apne rules khud nibhata hai. Use koi beech mein badal nahi sakta. Na bounty banane wala, aur na main.
 
-Matlab dono ko ek doosre par bharosa karna padta hai. Aur online, jab aap kisi ko jaante bhi nahi, to ye bharosa karna aur mushkil hota hai.
+Phir log kaam complete karke bhejte hain. Bounty banane wala saare kaam dekhta hai, aur ek ko winner chunta hai. Winner chunte hi paisa seedha winner ke wallet mein chala jaata hai.
 
----
+Isse do baatein saaf hoti hain. Kaam karne wale ko pehle se dikhta hai ki inaam ki rakam lock hai. Aur bounty banane wale ko pata hai ki paisa sirf winner ko hi jaayega.
 
-## 3. Hal (1 minute)
-
-Bounty Board isi dikkat ka ek chhota sa hal hai.
-
-Yahan aap ek bounty banate ho. Bounty matlab kaam ka ek ishtihaar, jisme aap likhte ho ki kya kaam chahiye, kitna inaam hai, aur kab tak.
-
-Ye inaam ki rakam aapke paas nahi rehti, aur mere paas bhi nahi. Wo ek contract mein lock ho jaati hai. Contract ek program hai jo blockchain par chalta hai, aur apne rules khud nibhata hai. Koi use beech mein badal nahi sakta.
-
-Phir koi bhi apna kaam bhej sakta hai. Aap dekhte ho, jo sabse achha lage use winner chunte ho, aur paisa usi waqt winner ko chala jaata hai.
-
-Paisa USDC mein hota hai. USDC dollar jaisa ek stable coin hai. Aur Arc network par network ka kharcha, jise gas kehte hain, wo bhi USDC mein hi lagta hai. To alag se koi doosra coin nahi chahiye.
+Ek aur baat. Is network par gas fees, yaani network ka kharcha, USDC mein hi lagta hai.
 
 ---
 
-## 4. Kahan kaam aata hai (1 minute)
+## 3. Ye kis kaam ke liye hai (30 second)
 
-Kuch udaharan.
+Ye tab kaam aata hai jab aap kisi se koi kaam karwana chahte ho, aur chahte ho ki inaam ka paisa pehle se surakshit rakha ho, aur sabko dikhe.
 
-Ek, college club ya fest. Poster, video edit, logo. "Poster banao, 5 USDC."
-
-Do, koi chhoti dukaan. Ek logo ya WhatsApp banner chahiye. Paisa pehle se lock hai, to kaam karne wale ko bharosa rehta hai ki use paisa milega.
-
-Teen, hackathon ya community. "Ye bug dhundo", ya "is guide ka Hindi mein anuvaad karo". Inaam sabko dikhta hai, aur kaun jeeta ye bhi record mein rehta hai.
+Aur tab bhi, jab ek kaam ke liye ek nahi, kai log apna kaam bhej sakte hain, aur aap unme se sabse achha chunna chahte ho.
 
 ---
 
-## 5. Kaise kaam karta hai (30 second)
+## 4. Kaise kaam karta hai (30 second)
 
 Bas teen step hain.
 
-Pehla, bounty banao, aur paisa lock hota hai. Doosra, log kaam bhejte hain. Teesra, aap winner chunte ho, aur paisa seedha winner ko.
+Pehla, bounty banao, aur paisa lock hota hai. Doosra, log kaam complete karke bhejte hain. Teesra, aap winner chunte ho, aur paisa seedha winner ko.
 
-Ab main isko live karke dikhata hoon.
+Ab main isko live karke dikhata hoon. Mere project ka website hai arcstudiowork dot vercel dot app.
 
-[Browser kholo. Bounty Board ka Browse tab dikhao. Wallet A connected hona chahiye.]
+[Browser kholo aur ye website kholo: https://arcstudiowork.vercel.app . Bounty Board ka Browse tab dikhao. Wallet A connected hona chahiye.]
 
 ---
 
-## 6. Live demo (4 minute 30 second)
+## 5. Live demo (4 minute 30 second)
 
-### 6A. Board dikhana (20 second)
+### 5A. Board dikhana (20 second)
 
 Ye Bounty Board hai. Yahan har coin ek khuli bounty hai. Upar jo number dikh raha hai wo abhi kul kitna inaam khula hai.
 
@@ -75,7 +61,7 @@ Ye number aur ye chart koi nakli data nahi hai. Ye seedha blockchain ke asli eve
 
 [Bade number, coin stack aur chart par hath ya mouse ghumao.]
 
-### 6B. Nayi bounty banana (1 minute 20 second)
+### 5B. Nayi bounty banana (1 minute 20 second)
 
 Pehle main ek nayi bounty banata hoon.
 
@@ -83,19 +69,19 @@ Pehle main ek nayi bounty banata hoon.
 
 [Upar ke Quick start buttons ko mat chhuna.]
 
-Main ek chhoti dukaan ke liye logo ki bounty banata hoon.
+Main yahan ek namuna bounty bharta hoon.
 
 [Title mein likho: Logo for a small chai shop]
 
-[Description mein likho: We need a simple logo for our small chai shop. The name is Chai Corner.]
+[Description mein likho: We need a simple logo for our chai shop.]
 
-[What counts as done mein likho: One image link (PNG or JPG). The name Chai Corner must be readable.]
+[What counts as done optional hai. Time kam ho to khali chhod do.]
 
 [Reward mein likho: 1]
 
 [Deadline mein 1 week chuno. Skills mein Design chip dabao, jo neeche hai.]
 
-Dekhiye, niche ye line likhi aati hai: "You are about to lock 1 USDC". Matlab mujhe pehle se pata hai ki kya hone wala hai.
+Dekhiye, niche ye line likhi aati hai: "You are about to: Lock 1 USDC as the reward". Matlab mujhe pehle se pata hai ki kya hone wala hai.
 
 [Step 1 of 2 Allow USDC dabao. Wallet mein Confirm karo. Agar ye step na dikhe to seedha agle par jao.]
 
@@ -105,7 +91,7 @@ Pehle main contract ko ijazat deta hoon ki wo meri 1 USDC le sake.
 
 Ab ye asli blockchain ka transaction hai, to 5 se 10 second lagte hain.
 
-[Wait karte hue bolte raho. Ruko mat.]
+[Wait karte hue bolte raho. Ruko mat. Agar 15 second se zyada lage, bolo: "Network thoda busy hai, hum thoda ruk jaate hain."]
 
 Dekhiye, hara tick aa gaya. Ab Browse par jaate hain.
 
@@ -113,13 +99,13 @@ Dekhiye, hara tick aa gaya. Ab Browse par jaate hain.
 
 Yahan coin stack mein ek aur coin aa gaya. Ye meri bounty hai.
 
-### 6C. Winner chunna aur payment (1 minute 10 second)
+### 5C. Winner chunna aur payment (1 minute 10 second)
 
-Ab dekhte hain ki jab kaam aa jaaye to kya hota hai. Maine pehle se ek bounty banayi thi, jisme ek aadmi ne apna kaam bheja hai.
+Ab dekhte hain ki jab kaam aa jaaye to kya hota hai. Maine pehle se ek bounty banayi thi, jisme ek aadmi ne kaam complete karke bheja hai.
 
 [Poster for Arc community meetup par click karo.]
 
-Ye bounty ek poster ki hai. Yahan dekhiye, ek doosre wallet se kaam aaya hai, ek link.
+Ye bounty pehle se bani hui hai. Yahan dekhiye, ek doosre wallet se complete kiya hua kaam aaya hai, ek link.
 
 Ab main, jisne ye bounty banayi, winner chunta hoon.
 
@@ -133,7 +119,7 @@ Wait karte hue: ab ye paisa seedha winner ke wallet mein ja raha hai, beech mein
 
 Dekhiye, hara tick, aur likha hai "Confirmed on Arc Testnet". Ye bounty ab list se hat gayi, kyunki is list mein sirf khuli bounties dikhti hain.
 
-### 6D. Saboot dikhana (40 second)
+### 5D. Saboot dikhana (40 second)
 
 Main ye saboot bhi dikhata hoon.
 
@@ -151,7 +137,7 @@ Aur ye History hai. Yahan ab tak jo bhi hua, wo sab seedhi bhasha mein likha hai
 
 ---
 
-## 7. Safe kaise hai, aur kya abhi nahi hai (1 minute)
+## 6. Safe kaise hai, aur kya abhi nahi hai (1 minute)
 
 Maine kuch baatein socheen.
 
@@ -165,7 +151,7 @@ Ab ek zaroori baat saaf bata dun. Ye abhi sirf testnet par hai. Isko kisi bahari
 
 ---
 
-## 8. Sawal aur aage (1 minute)
+## 7. Sawal aur aage (1 minute)
 
 Mera Arc team se ek sawal hai.
 
@@ -173,13 +159,34 @@ Public RPC 10,000 blocks ka range mana kar deta hai. To purani history padhne ka
 
 Aage ke liye, do aur apps Beta mein hain: Escrow aur Crowdfund. Wo isi tarah ke hain, bas unme arbiter aur refund jaise features hain. Mujhe aap sabka feedback chahiye.
 
-Ye app khud try karne ke liye: arcstudiowork.vercel.app. Code GitHub par hai.
+Ye app khud try karne ke liye website hai arcstudiowork dot vercel dot app. Code GitHub par hai.
 
 ---
 
-## 9. Samapt
+## 8. Samapt
 
 Bahut dhanyavaad. Ab aap koi bhi sawal puchh sakte ho.
+
+---
+
+## Agar time kam pade, to kya chhodna hai
+
+Pehle ye hisse chhodo (is order mein):
+
+1. **Hissa 7 ka Beta apps wala vaakya** ("do aur apps Beta mein hain...") aur website ka aakhri vaakya.
+2. **Hissa 5D ka History tab** (sirf transaction link wala hissa rakho).
+3. **Hissa 3** ("Ye kis kaam ke liye hai"), poora.
+4. **Hissa 5A** ke chart wale vaakya ("Ye number aur ye chart koi nakli data nahi...").
+
+Ye hisse **kabhi mat chhodo**:
+- Hissa 1 (aap kaun ho, testnet matlab practice).
+- Hissa 2 (ye kya hai, contract mein paisa lock).
+- Hissa 4 ke teen step.
+- Hissa 5C (winner chunna aur payment), yahi asli demo hai.
+- Hissa 6 ka vaakya: "Ye abhi sirf testnet par hai, audit nahi hua."
+- Hissa 8 (dhanyavaad).
+
+**5 minute ka cut:** Hissa 1, hissa 2 ke pehle teen paragraph, hissa 4, sirf 5C (pehle se bani bounty mein winner), hissa 6 ka audit vaakya, aur hissa 8.
 
 ---
 
@@ -193,4 +200,5 @@ Bahut dhanyavaad. Ab aap koi bhi sawal puchh sakte ho.
 - **Dispute kaun suljhata hai?** Bounty Board mein banane wala akela chunta hai. Jahan arbiter chahiye wahan Escrow (Beta) hai.
 - **Fees?** App ki koi fees nahi. Sirf network ka gas, jo USDC mein hai. Exact amount mujhe pakka nahi pata.
 - **Private jaankari?** Sab blockchain par public hota hai. Phone number ya password kabhi mat daalo.
+- **Website ka naam aur project ka naam alag kyun?** Maine ise Arc Studio se banaya, isliye website ke naam mein arcstudio hai. Project ka naam Bounty Board hai. Ye mera apna project hai, Circle ya Arc ka official project nahi hai.
 - **Jo pakka nahi pata:** "Mujhe iska pakka pata nahi, main check karke bata dunga."

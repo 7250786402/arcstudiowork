@@ -26,23 +26,23 @@ Bolo:
 
 ---
 
-## 2) Ye kya hai aur kyun (0:40, 2 minute)
+## 2) Ye kya hai aur kis kaam ke liye (0:40, 2 minute)
 
-Bolo (dheere, ek ek vaakya):
+Bolo (dheere, ek ek vaakya). Poori script `speech-script-hinglish.md` ke hisse 2 aur 3 mein hai:
 
-> **Pehle problem.** Maan lo aapko apne college fest ke liye ek poster banwana hai. Aap kisi dost ya freelancer ko bolte ho. Ab dikkat dono taraf hai. Agar aap pehle paise de do, to ho sakta hai kaam na mile. Agar wo pehle kaam kar de, to ho sakta hai aap paise na do. Dono ko ek doosre par bharosa karna padta hai.
+> **Ye kya hai.** Bounty Board ek website hai, jahan koi bhi insaan ek kaam likh sakta hai, aur us kaam ke liye ek inaam rakh sakta hai. Ye inaam USDC mein hota hai.
 >
-> **Hamara hal.** Bounty Board mein aap ek **bounty** banate ho: kaam likhte ho, inaam ki rakam rakhte ho, aur ek deadline. Wo rakam aapke paas ya mere paas nahi rehti. Wo ek **contract** mein lock ho jaati hai. Contract ek program hai jo blockchain par chalta hai aur apne rules khud nibhata hai. Koi bhi use beech mein badal nahi sakta.
+> **Paisa kahan rehta hai.** Jaise hi kaam likha jaata hai, inaam ki rakam us insaan ke paas nahi rehti. Wo ek **contract** mein lock ho jaati hai. Contract ek program hai jo blockchain par chalta hai aur apne rules khud nibhata hai. Use koi beech mein badal nahi sakta, na banane wala, aur na main.
 >
-> **Phir** koi bhi apna kaam bhej sakta hai. Aap dekhte ho, jo sabse achha lage use **winner** chunte ho, aur paisa usi waqt winner ko chala jaata hai. Na bank, na beech mein koi.
+> **Phir** log kaam complete karke bhejte hain. Banane wala saare kaam dekhta hai, aur ek ko **winner** chunta hai. Winner chunte hi paisa seedha winner ke wallet mein chala jaata hai.
 >
-> **Paisa USDC mein hota hai**, yaani dollar jaisa stable coin. Aur Arc network par network ka kharcha (gas) bhi USDC mein hi lagta hai, to alag se koi doosra coin nahi chahiye.
+> **Isse do baatein saaf hoti hain.** Kaam karne wale ko pehle se dikhta hai ki inaam lock hai. Aur banane wale ko pata hai ki paisa sirf winner ko hi jaayega.
+>
+> **Ek aur baat.** Is network par gas fees, yaani network ka kharcha, USDC mein hi lagta hai.
 
-Use cases (teen bol do, jo aapko pasand ho):
+Ye kis kaam ke liye hai (do vaakya):
 
-> - **College club ya fest:** poster, video edit, logo. "Poster banao, 5 USDC."
-> - **Local dukaan:** logo ya WhatsApp banner. Paisa pehle se lock hai, to kaam karne wale ko bharosa rehta hai.
-> - **Hackathon ya community:** "Ye bug dhundo", "docs ka Hindi mein anuvaad karo". Inaam publicly dikhta hai.
+> Ye tab kaam aata hai jab aap kisi se koi kaam karwana chahte ho, aur chahte ho ki inaam ka paisa pehle se surakshit rakha ho, aur sabko dikhe. Aur tab bhi, jab ek kaam ke liye kai log kaam complete karke bhej sakte hain, aur aap unme se sabse achha chunna chahte ho.
 
 ---
 
@@ -73,8 +73,8 @@ Dikhao: bada number, coin stack, chart.
 1. **Post** tab dabao. (Upar "Quick start" templates ko mat chhuna.)
 2. Bharo:
    - **Title:** `Logo for a small chai shop`
-   - **Description:** `We need a simple logo for our small chai shop. The name is Chai Corner.`
-   - **What counts as done:** `One image link (PNG or JPG). The name Chai Corner must be readable.`
+   - **Description:** `We need a simple logo for our chai shop.`
+   - **What counts as done:** optional, time kam ho to khali chhod do.
    - **Reward:** `1`
    - **Deadline:** **1 week**
    - **Skills:** **Design** (neeche wala chip)

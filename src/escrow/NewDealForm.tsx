@@ -10,6 +10,7 @@ import { CHAIN_ID, DAY, ESCROW_ADDRESS, USDC_ADDRESS, ZERO, usd } from '@/escrow
 import type { Addr } from '@/escrowTypes'
 import { c, display, glass } from './theme'
 import { useTxFlow } from './useTxFlow'
+import { FaucetLink } from '@/ui/FaucetLink'
 import { Button } from '@/ui/Button'
 import { ActionNote, Strong } from '@/ui/ActionNote'
 import { AddressTag } from '@/ui/AddressAvatar'
@@ -160,7 +161,7 @@ export function NewDealForm({ onCreated }: { onCreated: () => void }) {
 
       {err && <p className="rounded-2xl px-4 py-3 text-sm" style={{ color: c.danger, background: 'rgba(240,128,140,0.08)' }}>{err}</p>}
       {amountRaw !== null && balance !== undefined && !enough && (
-        <p className="text-xs font-medium" style={{ color: c.danger }}>Your balance is lower than this amount. Use Get test USDC in the sidebar.</p>
+        <p className="text-xs font-medium" style={{ color: c.danger }}>Your balance is lower than this amount. <FaucetLink /></p>
       )}
 
       {isConnected && (

@@ -60,7 +60,7 @@ export default function App() {
         <SuccessLayer />
         <TxWatcher />
         <div className="relative z-10">
-          <div className="sticky top-0 z-30 px-4 pt-3">
+          <div role="banner" className="sticky top-0 z-30 px-4 pt-3">
             <div className="mx-auto flex max-w-md items-center gap-3 lg:max-w-6xl lg:px-4">
               <div className="hidden lg:block"><Mark /></div>
               <LayoutGroup id="app-switch">

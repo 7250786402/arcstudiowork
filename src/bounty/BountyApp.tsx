@@ -14,6 +14,7 @@ import { EmptyState } from '@/ui/EmptyState'
 import { Reveal } from '@/ui/Reveal'
 import { Skeleton } from '@/ui/Skeleton'
 import { SummaryPanel } from '@/ui/SummaryPanel'
+import { BountyGuide } from './BountyGuide'
 import { Tabs } from '@/ui/Tabs'
 import { BountyHistory } from '@/history/Histories'
 import { BountyCard } from './BountyCard'
@@ -121,6 +122,7 @@ export default function BountyApp() {
         </div>
       )}
 
+      <BountyGuide />
       <Tabs group="bounty-tabs" value={tab} onChange={setTab} tabs={[{ id: 'browse', label: 'Browse' }, { id: 'post', label: 'Post' }, { id: 'history', label: 'History' }, { id: 'mine', label: 'My bounties', badge: needsReview }]} />
 
       <PendingCards app="bounty" />

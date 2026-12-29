@@ -62,8 +62,8 @@ Starting screen: Bounty Board ka **Browse** tab, A connected, "Open only" ON.
 1. **Post** tab dabao. (Quick start templates ko mat chhuna.)
 2. Bharo:
    - **Title:** `Logo for a small chai shop`
-   - **Description:** `We need a simple logo for our small chai shop. The name is Chai Corner.`
-   - **What counts as done:** `One image link (PNG or JPG). The name Chai Corner must be readable.`
+   - **Description:** `We need a simple logo for our chai shop.`
+   - **What counts as done:** optional, time kam ho to khali chhod do.
    - **Reward:** `1`
    - **Deadline:** **1 week**
    - **Skills:** **Design** (neeche wala chip)

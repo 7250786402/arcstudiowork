@@ -9,6 +9,7 @@ import { BOUNTY_ABI } from '@/bountyAbi'
 import { CONTRACT_ADDRESS, TAG_OPTIONS } from '@/bountyTypes'
 import { c, display, glass } from '@/escrow/theme'
 import { useTxFlow } from '@/escrow/useTxFlow'
+import { FaucetLink } from '@/ui/FaucetLink'
 import { Button } from '@/ui/Button'
 import { ActionNote, Strong } from '@/ui/ActionNote'
 import { addPending } from '@/lib/pending'
@@ -153,13 +154,13 @@ export function PostBountyForm({ onCreated }: { onCreated: () => void }) {
 
       {err && <p className="rounded-2xl px-4 py-3 text-sm" style={{ color: c.danger, background: 'rgba(240,128,140,0.08)' }}>{err}</p>}
       {rewardRaw !== null && balance !== undefined && !enough && (
-        <p className="text-xs font-medium" style={{ color: c.danger }}>Your balance is lower than the reward. Use Get test USDC in the sidebar.</p>
+        <p className="text-xs font-medium" style={{ color: c.danger }}>Your balance is lower than the reward. <FaucetLink /></p>
       )}
 
       {isConnected && (
         <ActionNote
           summary={<>lock <Strong>{reward || '0'} USDC</Strong> as the reward. It is paid to the winner you pick.{' '}If nobody is picked, you can take it back after the deadline (with submissions, 7 days after it).</>}
-          missing={[title.trim() === '' && 'a title', desc.trim() === '' && 'a description', criteria.trim() === '' && 'what counts as done', (rewardRaw === null || rewardRaw === 0n) && 'a reward', rewardRaw !== null && balance !== undefined && !enough && 'enough USDC'].filter((m): m is string => typeof m === 'string')}
+          missing={[title.trim() === '' && 'a title', desc.trim() === '' && 'a description', (rewardRaw === null || rewardRaw === 0n) && 'a reward', rewardRaw !== null && balance !== undefined && !enough && 'enough USDC'].filter((m): m is string => typeof m === 'string')}
         />
       )}
 
